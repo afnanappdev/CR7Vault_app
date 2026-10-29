@@ -1,0 +1,12 @@
+# Instructions for Google Play Release Signing
+# 1. Generate a keystore by running in your terminal:
+#    keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# 2. Move upload-keystore.jks into the android/app/ directory
+# 3. Rename this file to 'key.properties' (in the android/ directory) and fill in your details:
+#
+# storePassword=YOUR_KEYSTORE_PASSWORD
+# keyPassword=YOUR_KEY_PASSWORD
+# keyAlias=upload
+# storeFile=app/upload-keystore.jks
+#
+# NOTE: Never commit your actual key.properties or .jks files to public Git repositories!
