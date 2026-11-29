@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:wally/features/Detail/detail.dart';
 import 'package:wally/features/Home/category_wallpapers_screen.dart';
 import 'package:wally/services/wallpaper_service.dart';
@@ -23,9 +22,6 @@ class _HomeState extends State<Home> {
   // Flat grey background
   static const Color _bgBottom = Color(0xFF212121);
 
-  // TODO: replace with your real Play Store link once the app is published
-  static const String _appLink =
-      'https://play.google.com/store/apps/details?id=com.wally.cr7vault';
 
   // Used to open the (currently empty) right-side drawer
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -527,16 +523,6 @@ class _HomeState extends State<Home> {
     );
   }
 
-  // Opens the phone's share sheet with the app link
-  Future<void> _shareApp() async {
-    await SharePlus.instance.share(
-      ShareParams(
-        text: 'Check out CR7Vault, the ultimate Cristiano Ronaldo wallpaper app! '
-            'Download it here: $_appLink',
-        subject: 'CR7Vault - Cristiano Ronaldo Wallpapers',
-      ),
-    );
-  }
 
   // Right-side drawer: info pages, share action, and the app version at the bottom
   Widget _buildDrawer() {
@@ -607,22 +593,6 @@ class _HomeState extends State<Home> {
                     builder: (context) => const DisclaimerScreen(),
                   ),
                 );
-              },
-            ),
-            ListTile(
-              leading: const Icon(LucideIcons.share2, color: _accent),
-              title: const Text(
-                'Share App',
-                style: TextStyle(color: Colors.white70, fontSize: 15),
-              ),
-              trailing: const Icon(
-                LucideIcons.chevronRight,
-                color: Colors.white24,
-                size: 20,
-              ),
-              onTap: () {
-                Navigator.pop(context); // close the drawer first
-                _shareApp();
               },
             ),
             const Spacer(),
